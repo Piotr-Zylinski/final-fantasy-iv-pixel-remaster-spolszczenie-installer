@@ -4,7 +4,7 @@
 ;  Wariant angielski (od v1.2): spolszczenie zastępuje język English gry.
 ;  Aktualizuje wersje 1.0 i 1.1 (stary instalator NSIS) bez odinstalowywania.
 ;  Kompilacja: "C:\Program Files\Inno Setup 7\ISCC.exe" FF4PR_Instalator.iss
-;  (obok skryptu folder "pliki" z 10 plikami spolszczenia - patrz README).
+;  (obok skryptu folder "pliki" z 11 plikami spolszczenia - patrz README).
 ;  Zapisz jako UTF-8 z BOM.
 ; =====================================================================
 
@@ -16,7 +16,8 @@
 #define TextBundle    "message_assets_all_eb950d54fa0ee06699dc6f3c6f5061e9.bundle"
 #define MissBundle    "miss_sprite_assets_all_bfad4e62c8010fe65066042f5e85ad90.bundle"
 #define HitBundle     "hit_sprite_assets_all_6380dd1917bb4b39bda7a83852ce0447.bundle"
-#define ModVersion    "1.2"
+#define EndBundle     "end_roll_assets_all_c86628bfa00c48105f70e7f060f89115.bundle"
+#define ModVersion    "1.3"
 #define Prefix        "FF4PR"
 
 [Setup]
@@ -67,6 +68,7 @@ Source: "pliki\catalog.json"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa"; Fl
 Source: "pliki\StandaloneWindows64\{#TextBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\StandaloneWindows64\{#MissBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\StandaloneWindows64\{#HitBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
+Source: "pliki\StandaloneWindows64\{#EndBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\font_de.bundle"; DestDir: "{app}\{#DataDir}\StreamingAssets"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\font_en.bundle"; DestDir: "{app}\{#DataDir}\StreamingAssets"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\font_es.bundle"; DestDir: "{app}\{#DataDir}\StreamingAssets"; Flags: ignoreversion uninsneveruninstall
@@ -99,17 +101,18 @@ var
   SA: String;
 begin
   SA := '{#DataDir}\StreamingAssets\';
-  SetArrayLength(Result, 10);
+  SetArrayLength(Result, 11);
   Result[0] := SA + 'aa\catalog.json';
   Result[1] := SA + 'aa\StandaloneWindows64\{#TextBundle}';
   Result[2] := SA + 'aa\StandaloneWindows64\{#MissBundle}';
   Result[3] := SA + 'aa\StandaloneWindows64\{#HitBundle}';
-  Result[4] := SA + 'font_de.bundle';
-  Result[5] := SA + 'font_en.bundle';
-  Result[6] := SA + 'font_es.bundle';
-  Result[7] := SA + 'font_fr.bundle';
-  Result[8] := SA + 'font_it.bundle';
-  Result[9] := SA + 'font_pt.bundle';
+  Result[4] := SA + 'aa\StandaloneWindows64\{#EndBundle}';
+  Result[5] := SA + 'font_de.bundle';
+  Result[6] := SA + 'font_en.bundle';
+  Result[7] := SA + 'font_es.bundle';
+  Result[8] := SA + 'font_fr.bundle';
+  Result[9] := SA + 'font_it.bundle';
+  Result[10] := SA + 'font_pt.bundle';
 end;
 
 { ---------- wykrywanie folderu gry ---------- }
